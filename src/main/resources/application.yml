@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: coco-admin
+
+coco:
+  features:
+    disabled:
+      - mybatis-plus
+      - tenant
+      - data-permission
+      - codegen
+  admin:
+    product: Coco Admin
+    status: FOUNDATION
+    version: 0.1.0-SNAPSHOT
