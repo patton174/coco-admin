@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: coco-admin-framework-acceptance-basic
+
+coco:
+  common:
+    i18n:
+      basename:
+        - acceptance-basic-messages
+        - coco-messages
+      default-locale: zh-CN
+      fallback-to-system-locale: false
+      use-code-as-default-message: true
+  web:
+    signature:
+      secrets:
+        acceptance: ${COCO_ACCEPTANCE_SIGNING_KEY}
+      matcher:
+        required:
+          - methods: [POST]
+            path-patterns: [/framework-acceptance/basic/signature]
+    replay:
+      matcher:
+        required:
+          - methods: [POST]
+            path-patterns: [/framework-acceptance/basic/replay]
+    encryption:
+      keys:
+        acceptance: ${COCO_ACCEPTANCE_ENCRYPTION_KEY}
+      matcher:
+        required:
+          - methods: [POST]
+            path-patterns: [/framework-acceptance/basic/encryption]

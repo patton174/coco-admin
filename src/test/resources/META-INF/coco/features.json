@@ -1,0 +1,14 @@
+{
+  "schemaVersion": "1.1",
+  "generatedBy": "coco-admin-framework-acceptance-test",
+  "features": [
+    {"id":"audit","artifactId":"coco-feature-audit","autoConfigurationClassName":"io.github.coco.feature.audit.CocoAuditAutoConfiguration","defaultEnabled":true,"enabled":true,"dependencies":[],"pruneArtifactIds":["coco-feature-audit"]},
+    {"id":"codegen","artifactId":"coco-feature-codegen","autoConfigurationClassName":"io.github.coco.feature.codegen.CocoCodegenAutoConfiguration","defaultEnabled":true,"enabled":false,"dependencies":["mybatis-plus"],"pruneArtifactIds":["coco-feature-codegen","freemarker"]},
+    {"id":"data-permission","artifactId":"coco-feature-data-permission","autoConfigurationClassName":"io.github.coco.feature.datapermission.CocoDataPermissionAutoConfiguration","defaultEnabled":true,"enabled":true,"dependencies":["mybatis-plus","security"],"pruneArtifactIds":["coco-feature-data-permission"]},
+    {"id":"mybatis-plus","artifactId":"coco-feature-mybatis-plus","autoConfigurationClassName":"io.github.coco.feature.mybatisplus.CocoMybatisPlusAutoConfiguration","defaultEnabled":true,"enabled":true,"dependencies":[],"pruneArtifactIds":["coco-feature-mybatis-plus","mybatis","mybatis-plus","mybatis-plus-annotation","mybatis-plus-core","mybatis-plus-extension","mybatis-plus-jsqlparser-4.9","mybatis-plus-jsqlparser-common","mybatis-plus-spring","mybatis-plus-spring-boot-autoconfigure","mybatis-plus-spring-boot4-starter","mybatis-spring"]},
+    {"id":"openapi","artifactId":"coco-feature-openapi","autoConfigurationClassName":"io.github.coco.feature.openapi.CocoOpenApiAutoConfiguration","defaultEnabled":true,"enabled":true,"dependencies":["security","web"],"pruneArtifactIds":["coco-feature-openapi"]},
+    {"id":"security","artifactId":"coco-feature-security","autoConfigurationClassName":"io.github.coco.feature.security.CocoSecurityAutoConfiguration","defaultEnabled":true,"enabled":true,"dependencies":[],"pruneArtifactIds":["coco-feature-security"]},
+    {"id":"tenant","artifactId":"coco-feature-tenant","autoConfigurationClassName":"io.github.coco.feature.tenant.CocoTenantAutoConfiguration","defaultEnabled":true,"enabled":true,"dependencies":["mybatis-plus","security"],"pruneArtifactIds":["coco-feature-tenant"]},
+    {"id":"web","artifactId":"coco-feature-web","autoConfigurationClassName":"io.github.coco.feature.web.CocoWebAutoConfiguration","defaultEnabled":true,"enabled":true,"dependencies":[],"pruneArtifactIds":["coco-feature-web"]}
+  ]
+}
