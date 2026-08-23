@@ -11,9 +11,12 @@ Coco Admin 是基于
 
 - 单模块、模块化单体优先的 Spring Boot 应用。
 - 使用 JDK 21 开发与构建，目标字节码为 Java 17。
-- 使用 `1.0.2` 版本的 Coco Framework parent 和 starter。
+- 使用 `2.0.1` 版本的 Coco Framework parent 和 starter。
 - 提供 `GET /api/admin/system/status`，明确返回当前基座状态。
 - 在业务模块真正拥有模型、迁移、事务与 API 前，关闭数据库相关 Coco 功能。
+- 在独立的 `framework-acceptance/` 测试夹具项目中承接已发布 Framework 的 Web 与数据能力
+  集成验证，并由根目录 `mvn verify` 自动执行。夹具不是 ERP 模型、模块、API，也不会初始化
+  生产数据库；根目录 `mvn test` 仍使用生产 FOUNDATION 功能计划。
 
 产品阶段与边界见
 [产品边界规格](docs/specs/2026-07-11-coco-admin-product-boundary.md)。
