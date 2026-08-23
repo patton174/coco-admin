@@ -81,7 +81,7 @@ class BasicFrameworkAcceptanceTest {
     }
 
     @Test
-    void acceptsHmacSignedRequestAndRejectsMissingSignature() throws Exception {
+    void acceptsHmacSignedRequestAndRejectsMissingOrTamperedSignature() throws Exception {
         String body = json("signed");
         String timestamp = Long.toString(Instant.now().toEpochMilli());
         String nonce = "basic-signature-nonce";
@@ -94,11 +94,17 @@ class BasicFrameworkAcceptanceTest {
 
         Response accepted = post("/framework-acceptance/basic/signature", "basic-signature", "en-US", body, headers);
         Response missing = post("/framework-acceptance/basic/signature", "basic-signature-missing", "en-US", body, Map.of());
+        Response tampered = post("/framework-acceptance/basic/signature", "basic-signature-tampered", "en-US", body,
+                Map.of("X-Coco-App-Id", "acceptance", "X-Coco-Timestamp", timestamp, "X-Coco-Nonce", nonce,
+                        "X-Coco-Sign-Algorithm", "HMAC-SHA256", "X-Coco-Sign", "invalid-"
+                                + signature("/framework-acceptance/basic/signature", body, timestamp, nonce)));
 
         assertThat(accepted.status()).isEqualTo(200);
         assertThat(accepted.body().path("data").path("value").asText()).isEqualTo("signed");
         assertThat(missing.status()).isEqualTo(401);
         assertThat(missing.body().path("message").asText()).isEqualTo("Request signature is missing.");
+        assertThat(tampered.status()).isEqualTo(401);
+        assertThat(tampered.body().path("message").asText()).isEqualTo("Request signature is invalid.");
     }
 
     @Test

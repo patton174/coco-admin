@@ -13,6 +13,10 @@ spring:
       data-locations: classpath:acceptance-full-data.sql
 
 coco:
+  security:
+    web:
+      header:
+        enabled: true
   tenant:
     sql:
       enabled: true

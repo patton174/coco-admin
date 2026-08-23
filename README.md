@@ -16,9 +16,11 @@ data, organization, or authorization functionality.
 - `GET /api/admin/system/status` for explicit foundation status.
 - Database-oriented Coco features disabled until a product module owns a real
   model, migration, transaction, and API.
-- Test-scope Framework acceptance fixtures cover the published Framework Web
-  and data-feature integration paths. They are isolated test infrastructure,
-  not ERP models, modules, APIs, or production database initialization.
+- The standalone `framework-acceptance/` test fixture project covers published
+  Framework Web and data-feature integration paths during root `mvn verify`.
+  It is isolated test infrastructure, not ERP models, modules, APIs, or
+  production database initialization; root `mvn test` retains the production
+  FOUNDATION feature plan.
 
 The staged product boundaries are defined in
 [the product boundary specification](docs/specs/2026-07-11-coco-admin-product-boundary.md).

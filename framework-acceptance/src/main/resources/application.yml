@@ -1,0 +1,4 @@
+coco:
+  features:
+    disabled:
+      - codegen

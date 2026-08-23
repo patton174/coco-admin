@@ -8,9 +8,10 @@ Coco Admin 是基于 Coco Framework 的开源 ERP 产品。初期采用模块化
 
 当前版本只是可运行基座，不包含数据库业务模型，也不代表任何 ERP 模块已经交付。
 
-仓库在 `src/test` 中维护与 Coco Framework Sample 等价的 acceptance fixture，用于验证
-已发布 Framework 的集成契约。fixture 的 H2 表、Mapper、Controller 和安全材料仅在测试
-作用域存在，不构成 ERP 数据模型、生产 API 或数据库初始化。
+仓库在独立的 `framework-acceptance/` 测试夹具项目中维护与 Coco Framework Sample 等价的
+acceptance fixture，并由根目录 Maven `verify` 自动验证已发布 Framework 的集成契约。fixture
+的 H2 表、Mapper、Controller 和安全材料只位于该项目的测试作用域，不构成 ERP 数据模型、
+生产 API 或数据库初始化；根目录 `mvn test` 仍读取生产 FOUNDATION 功能计划。
 
 ## 仓库职责
 
@@ -114,7 +115,8 @@ codegen 只在开发命令中按需使用，不作为运行时功能启用。
 - 应用可在 JDK 21 上通过 `mvn verify`。
 - `GET /api/admin/system/status` 返回产品名、`FOUNDATION` 状态和版本。
 - 配置明确关闭尚未实现的数据库与生成能力。
-- Framework acceptance fixture 在 Maven `verify` 中自动覆盖 Web、请求安全、MyBatis-Plus、
-  租户、数据权限与审计集成；生产运行时仍不启用这些数据库能力。
+- `framework-acceptance/` fixture 在根目录 Maven `verify` 中自动覆盖 Web、请求安全、
+  MyBatis-Plus、租户、数据权限与审计集成；生产运行时仍不启用这些数据库能力，最终 Boot
+  JAR 不包含夹具、H2 或 fixture 配置。
 - README 不宣称任何 ERP 业务模块已经完成。
 - CI 以稳定的 `CI gate` 汇总 Maven 验证结果。
